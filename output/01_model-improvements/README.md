@@ -21,7 +21,7 @@ nested run retains its original timestamp, artifacts, `configs.md`, and report.
 - `*_not-validated`: implementation may remain in the code, but the run did not demonstrate the intended benefit.
 - `*_reference`: the complete-agent run used as the comparison point for ablation studies.
 
-The agent-removal experiments are stored separately in `../ablation/`.
+The agent-removal experiments are stored separately in `../02_ablation/`.
 
 For the full chronology, including hypotheses, metric changes, decisions, and
 the distinction between the best F1 run and the ablation reference, read
