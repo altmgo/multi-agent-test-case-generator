@@ -167,7 +167,7 @@ tcg run \
 | --- | --- | --- |
 | `batch` | Uma chamada para o conjunto de requisitos da unidade | Menor número de chamadas e execução mais rápida. |
 | `per_requirement` | Uma chamada por requisito | Maior granularidade e rastreabilidade; indicado para os experimentos comparativos do projeto. |
-| `per_case` | Uma chamada por caso solicitado | Maior granularidade operacional. |
+| `per_case` | Uma chamada por requisito (no máximo um caso por chamada) | Maior granularidade operacional. |
 
 O Zero-shot sempre usa `batch`, mesmo quando outro modo é informado na linha de
 comando.
@@ -180,7 +180,7 @@ Para ativar todos os agentes opcionais:
 --agents analyst critic validator coverage
 ```
 
-Para executar apenas o Generator, passe `--agents` sem nomes:
+Para executar apenas o Generator, passe `--agents` sem nomes (se `--agents` for omitido com `Multiagent`, a CLI pergunta os agentes interativamente em um terminal TTY ou executa sem agentes opcionais em modo não interativo):
 
 ```bash
 tcg run \
@@ -226,7 +226,7 @@ agregados apresentam:
 - **Precisão**: fração dos casos gerados que encontrou correspondência.
 - **Recall**: fração dos casos de referência que foi encontrada.
 - **F1**: média harmônica entre precisão e recall.
-- **Cobertura de unidades**: proporção de unidades avaliáveis concluídas.
+- **Cobertura de unidades**: proporção de unidades avaliadas em comum entre todas as soluções comparadas.
 
 Uma nova avaliação reutiliza resultados já compatíveis com o mesmo modelo de
 embeddings. Ela substitui relatórios automáticos, mas não substitui arquivos
@@ -252,7 +252,7 @@ casos de referência são excluídos do prompt e usados somente no `evaluate`.
 ### Artefatos de uma execução
 
 ```text
-output/<grupo>/<timestamp>/
+output/<timestamp>/             # Ou output/<grupo>/<timestamp>/ com --output-dir
 ├── configs.md               # Modelo, soluções, unidades, agentes e status
 ├── <solução>/
 │   ├── requirements_to_tests.md
@@ -263,7 +263,7 @@ output/<grupo>/<timestamp>/
 │       ├── intermediate/    # Apenas Multiagent: tentativas e decisões
 │       ├── results.json     # Criado por evaluate
 │       ├── results.csv      # Criado por evaluate
-│       └── semantic_matches.json
+│       └── semantic_matches.json # Criado por evaluate
 └── comparison.json          # Criado por evaluate
 ```
 
@@ -287,13 +287,14 @@ experimento.
 
 ## Experimentos e resultados existentes
 
-Os resultados do repositório são organizados em três grupos:
+Os experimentos e a documentação em `output/` são organizados em quatro grupos:
 
 | Diretório | Conteúdo |
 | --- | --- |
 | `output/00_baseline-metrics_reference/` | Referência inicial de métricas. |
 | `output/01_model-improvements/` | Cronologia de hipóteses, melhorias retidas e experiências revertidas. Leia `CHRONOLOGY.md`. |
 | `output/02_ablation/` | Remoção de agentes individuais e análise comparativa em `AGENT_ABLATION_ANALYSIS.md`. |
+| `output/03_method-implementations/` | Documentação detalhada da implementação e dos prompts de `zero-shot`, `GHL` e `Multiagent`. |
 
 ## Implementação
 
